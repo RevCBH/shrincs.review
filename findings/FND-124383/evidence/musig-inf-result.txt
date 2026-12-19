@@ -1,0 +1,10 @@
+ASan/UBSan harness /tmp/codex-audit-LSE-137536/musig_inf, clang -O1 -fsanitize=address,undefined, against rbitcoin-org/libsecp521r1 5576d1da62415864b2046e0e208ad63f89d95258.
+
+Built two packed66 pubnonces from curve points P, Q, R and the negations of P and Q. Aggregated public keys were the points for scalars 1 and 2. Message was 4 bytes.
+
+one_component_inf agg=1 serialize=0 process=0 session_zero=1 ser0=1
+both_components_inf agg=1 serialize=0 process=0 session_zero=1
+finite_control agg=1 serialize=1 process=1
+
+No ASan or UBSan diagnostic. Exit status 0.
+The one-component case is pubnonces (P, Q) and (-P, R): the first aggregate component is infinity and the second is finite.
