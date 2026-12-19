@@ -1,0 +1,12 @@
+# Clean-room verification receipt for FND-113580 (wolfSSL/wolfssl @ f1bb58b3c66576dd626e5f1537071ca8dddcefec)
+# Models sp_521_from_mp limb packing (radix 58/9, 25/21, 32/17) and stack SP_FREE_VAR vs SP_ZEROFREE_VAR macros.
+# Not a wolfSSL binary build.
+
+## Python 3 packer round-trip (205 values in [0, 2^521), seed=200764)
+python_packer sp_c64 (radix 58, 9 limbs): 205/205 round-trip OK
+python_packer sp_c32 (radix 25, 21 limbs): 205/205 round-trip OK
+python_packer sp_cortexm (radix 32, 17 limbs): 205/205 round-trip OK
+sample 2^520+0xA5A5 (radix 58/9): limb0=0xa5a5 limb8=0x100000000000000 (1<<56=0x100000000000000)
+
+## clang -O2 -Wall -Wextra -Werror stack macro model
+clang_o2_model: free_retains=1 zerofree_clears=1 limb0=0xa5a5 limb8=0x100000000000000
